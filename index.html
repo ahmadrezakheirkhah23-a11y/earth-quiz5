@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+<meta charset="UTF-8">
+<title>آزمون لایه‌های زمین</title>
+
+<style>
+body{
+    font-family:tahoma;
+    direction:rtl;
+    background:linear-gradient(#87CEEB,#f4f4f4);
+    text-align:center;
+}
+
+.container{
+    width:60%;
+    margin:auto;
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    margin-top:50px;
+    box-shadow:0 0 10px rgba(0,0,0,0.2);
+}
+
+button{
+    margin:10px;
+    padding:10px;
+    cursor:pointer;
+    border:none;
+    border-radius:8px;
+    background:#3498db;
+    color:white;
+}
+
+button:hover{
+    background:#2980b9;
+}
+
+#scoreBox{
+    margin-top:20px;
+    font-weight:bold;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>🌍 آزمون لایه‌های زمین</h2>
+
+<p id="question">شروع آزمون...</p>
+
+<div id="options"></div>
+
+<p id="scoreBox"></p>
+
+</div>
+
+<script>
+
+const questions = [
+    {
+        q:"ما روی کدام لایه زندگی می‌کنیم؟",
+        options:["هسته درونی","گوشته","پوسته"],
+        answer:2
+    },
+    {
+        q:"داغ‌ترین بخش زمین کدام است؟",
+        options:["هسته درونی","پوسته","هسته بیرونی"],
+        answer:0
+    },
+    {
+        q:"کدام لایه حالت نیمه‌جامد دارد؟",
+        options:["گوشته","پوسته","هسته درونی"],
+        answer:0
+    },
+    {
+        q:"میدان مغناطیسی زمین بیشتر به کدام بخش مربوط است؟",
+        options:["هسته بیرونی","پوسته","گوشته"],
+        answer:0
+    }
+];
+
+let current = 0;
+let score = 0;
+
+function loadQuestion(){
+    if(current >= questions.length){
+        document.getElementById("question").innerText = "آزمون تمام شد 🎉";
+        document.getElementById("options").innerHTML = "";
+        document.getElementById("scoreBox").innerText = 
+            "نمره شما: " + score + " از " + questions.length;
+        return;
+    }
+
+    let q = questions[current];
+
+    document.getElementById("question").innerText = q.q;
+
+    let html = "";
+
+    for(let i=0;i<q.options.length;i++){
+        html += `<button onclick="check(${i})">${q.options[i]}</button>`;
+    }
+
+    document.getElementById("options").innerHTML = html;
+}
+
+function check(i){
+    if(i === questions[current].answer){
+        score++;
+    }
+    current++;
+    loadQuestion();
+}
+
+loadQuestion();
+
+</script>
+
+</body>
+</html>
